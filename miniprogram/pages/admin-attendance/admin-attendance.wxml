@@ -1,0 +1,40 @@
+<view class="container">
+  <view class="date-picker card">
+    <picker mode="date" bindchange="onDateChange" value="{{date}}">
+      <view class="picker-row">
+        <text class="picker-label">查看日期</text>
+        <text class="picker-val">{{date}}</text>
+        <text class="arrow">›</text>
+      </view>
+    </picker>
+  </view>
+
+  <view class="att-list">
+    <view class="att-item card" wx:for="{{list}}" wx:key="id">
+      <view class="att-row">
+        <text class="att-name">{{item.name}}</text>
+        <text class="att-dept">{{item.department}} · {{item.employeeNo}}</text>
+      </view>
+      <view class="att-times">
+        <view class="time-col">
+          <text class="time-label">上班</text>
+          <text class="time-val {{item.clockIn ? '' : 'absent'}}">{{item.clockIn ? item.clockIn.time : '未打卡'}}</text>
+          <view class="tag tag-{{item.clockIn.status}}" wx:if="{{item.clockIn}}">
+            {{item.clockIn.status === 'normal' ? '正常' : '迟到'}}
+          </view>
+        </view>
+        <view class="time-col">
+          <text class="time-label">下班</text>
+          <text class="time-val {{item.clockOut ? '' : 'absent'}}">{{item.clockOut ? item.clockOut.time : '未打卡'}}</text>
+          <view class="tag tag-{{item.clockOut.status}}" wx:if="{{item.clockOut}}">
+            {{item.clockOut.status === 'normal' ? '正常' : '早退'}}
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{list.length === 0}}">
+    <text>暂无考勤数据</text>
+  </view>
+</view>

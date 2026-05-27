@@ -1,0 +1,161 @@
+.login-page {
+  min-height: 100vh;
+  background: linear-gradient(160deg, #E8F5E9 0%, #F1F8E9 40%, #FAFAFA 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.login-bg .circle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.12;
+}
+
+.c1 {
+  width: 400rpx; height: 400rpx;
+  background: #07C160;
+  top: -100rpx; right: -80rpx;
+}
+
+.c2 {
+  width: 260rpx; height: 260rpx;
+  background: #10B981;
+  top: 200rpx; left: -60rpx;
+}
+
+.c3 {
+  width: 180rpx; height: 180rpx;
+  background: #34D399;
+  bottom: 200rpx; right: 40rpx;
+}
+
+.login-content {
+  position: relative;
+  z-index: 1;
+  padding: 0 50rpx;
+}
+
+.logo-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 200rpx;
+  margin-bottom: 80rpx;
+}
+
+.logo {
+  width: 140rpx;
+  height: 140rpx;
+  margin-bottom: 30rpx;
+}
+
+.app-name {
+  font-size: 52rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+  margin-bottom: 16rpx;
+  letter-spacing: 4rpx;
+}
+
+.app-desc {
+  font-size: 26rpx;
+  color: #888;
+}
+
+.login-card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 48rpx 36rpx;
+  box-shadow: 0 8rpx 40rpx rgba(0, 0, 0, 0.06);
+}
+
+.dev-title {
+  font-size: 28rpx;
+  color: #666;
+  text-align: center;
+  display: block;
+  margin-bottom: 30rpx;
+}
+
+.user-list {
+  max-height: 500rpx;
+  overflow-y: auto;
+}
+
+.user-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  border-radius: 16rpx;
+  margin-bottom: 16rpx;
+  border: 2rpx solid #F0F0F0;
+  transition: all 0.2s;
+}
+
+.user-item.active {
+  border-color: #07C160;
+  background: #F0FFF4;
+}
+
+.user-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  background: #f0f0f0;
+}
+
+.user-info {
+  flex: 1;
+}
+
+.user-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  display: block;
+}
+
+.user-role {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+  margin-top: 4rpx;
+}
+
+.check-icon {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  background: #07C160;
+  color: #fff;
+  font-size: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-btn {
+  margin-top: 40rpx;
+  width: 100% !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wx-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 12rpx;
+}
+
+.switch-login {
+  text-align: center;
+  margin-top: 30rpx;
+  padding: 16rpx;
+}
+
+.switch-login text {
+  color: #07C160;
+  font-size: 26rpx;
+}

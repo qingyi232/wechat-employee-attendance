@@ -1,0 +1,72 @@
+<view class="mine-page">
+  <view class="mine-header" style="padding-top: {{statusBarHeight}}px;">
+    <view class="profile-area">
+      <image class="mine-avatar" src="{{userInfo.avatar || 'https://img.icons8.com/fluency/96/user-male-circle.png'}}" mode="aspectFill"></image>
+      <view class="profile-info">
+        <text class="mine-name">{{userInfo.name || '未登录'}}</text>
+        <text class="mine-dept">{{userInfo.department ? userInfo.department.name : '未分配部门'}} · {{userInfo.employeeNo || '无工号'}}</text>
+        <view class="role-badge">{{userInfo.role === 'admin' ? '管理员' : '员工'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="mine-content">
+    <!-- 考勤统计 -->
+    <view class="stat-card card">
+      <text class="section-title">本月统计</text>
+      <view class="stat-row">
+        <view class="stat-item">
+          <text class="stat-num">{{monthStats.normal}}</text>
+          <text class="stat-label">正常</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-num orange">{{monthStats.late}}</text>
+          <text class="stat-label">迟到</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-num orange">{{monthStats.early}}</text>
+          <text class="stat-label">早退</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-num red">{{monthStats.absent}}</text>
+          <text class="stat-label">缺勤</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 功能列表 -->
+    <view class="menu-card card">
+      <view class="menu-item" bindtap="goPage" data-url="/pages/calendar/calendar">
+        <image src="https://img.icons8.com/fluency/48/calendar.png" mode="aspectFit"></image>
+        <text class="menu-text">考勤日历</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="goPage" data-url="/pages/leave/leave">
+        <image src="https://img.icons8.com/fluency/48/leave.png" mode="aspectFit"></image>
+        <text class="menu-text">请假记录</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="goPage" data-url="/pages/supplement/supplement">
+        <image src="https://img.icons8.com/fluency/48/edit-file.png" mode="aspectFit"></image>
+        <text class="menu-text">补卡记录</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+
+    <view class="menu-card card" wx:if="{{userInfo.role === 'admin'}}">
+      <view class="menu-item" bindtap="goPage" data-url="/pages/admin/admin">
+        <image src="https://img.icons8.com/fluency/48/settings.png" mode="aspectFit"></image>
+        <text class="menu-text">后台管理</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+
+    <view class="menu-card card">
+      <view class="menu-item" bindtap="logout">
+        <image src="https://img.icons8.com/fluency/48/exit.png" mode="aspectFit"></image>
+        <text class="menu-text" style="color: #E53935;">退出登录</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+</view>

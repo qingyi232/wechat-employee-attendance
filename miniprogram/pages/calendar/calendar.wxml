@@ -1,0 +1,71 @@
+<view class="calendar-page container">
+  <!-- 月份切换 -->
+  <view class="month-header card">
+    <view class="picker-btn" bindtap="prevMonth">◀</view>
+    <text class="picker-text">{{year}}年{{month}}月</text>
+    <view class="picker-btn" bindtap="nextMonth">▶</view>
+  </view>
+
+  <!-- 月度统计 -->
+  <view class="summary-card card">
+    <view class="summary-item">
+      <text class="summary-num green">{{summary.normalDays}}</text>
+      <text class="summary-label">正常</text>
+    </view>
+    <view class="summary-item">
+      <text class="summary-num orange">{{summary.lateDays}}</text>
+      <text class="summary-label">迟到</text>
+    </view>
+    <view class="summary-item">
+      <text class="summary-num orange">{{summary.earlyDays}}</text>
+      <text class="summary-label">早退</text>
+    </view>
+    <view class="summary-item">
+      <text class="summary-num red">{{summary.absentDays}}</text>
+      <text class="summary-label">缺勤</text>
+    </view>
+  </view>
+
+  <!-- 日历视图 -->
+  <view class="cal-card card">
+    <view class="cal-header">
+      <text wx:for="{{['日','一','二','三','四','五','六']}}" wx:key="*this" class="cal-week">{{item}}</text>
+    </view>
+    <view class="cal-body">
+      <view class="cal-placeholder" wx:for="{{firstDayOffset}}" wx:key="index"></view>
+      <view class="cal-day {{item.dayType !== 'workday' ? 'rest' : ''}} {{selectedDate === item.date ? 'selected' : ''}}"
+            wx:for="{{days}}" wx:key="date"
+            bindtap="selectDay" data-date="{{item.date}}">
+        <text class="day-num">{{item.day}}</text>
+        <view class="day-dots">
+          <view class="dot dot-green" wx:if="{{item.clockIn && item.clockIn.status === 'normal'}}"></view>
+          <view class="dot dot-orange" wx:if="{{item.clockIn && item.clockIn.status === 'late'}}"></view>
+          <view class="dot dot-red" wx:if="{{!item.clockIn && item.dayType === 'workday' && item.isPast}}"></view>
+        </view>
+        <text class="holiday-label" wx:if="{{item.holidayName}}">{{item.holidayName}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 选中日期详情 -->
+  <view class="day-detail card" wx:if="{{selectedDay}}">
+    <view class="detail-header">
+      <text class="detail-date">{{selectedDay.date}}</text>
+      <text class="detail-type">{{selectedDay.dayType === 'workday' ? '工作日' : (selectedDay.holidayName || '休息日')}}</text>
+    </view>
+    <view class="detail-row">
+      <text class="detail-label">上班打卡</text>
+      <text class="detail-val">{{selectedDay.clockIn ? selectedDay.clockIn.time : '未打卡'}}</text>
+      <view class="tag tag-{{selectedDay.clockIn.status}}" wx:if="{{selectedDay.clockIn}}">
+        {{selectedDay.clockIn.status === 'normal' ? '正常' : '迟到'}}
+      </view>
+    </view>
+    <view class="detail-row">
+      <text class="detail-label">下班打卡</text>
+      <text class="detail-val">{{selectedDay.clockOut ? selectedDay.clockOut.time : '未打卡'}}</text>
+      <view class="tag tag-{{selectedDay.clockOut.status}}" wx:if="{{selectedDay.clockOut}}">
+        {{selectedDay.clockOut.status === 'normal' ? '正常' : '早退'}}
+      </view>
+    </view>
+  </view>
+</view>

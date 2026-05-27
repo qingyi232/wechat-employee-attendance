@@ -1,0 +1,11 @@
+.point-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12rpx; }
+.point-name { font-size: 30rpx; font-weight: 600; color: #333; }
+.point-addr { font-size: 26rpx; color: #666; display: block; margin-bottom: 8rpx; }
+.point-info { font-size: 22rpx; color: #999; display: flex; justify-content: space-between; }
+
+.form-item { padding: 20rpx 0; border-bottom: 1rpx solid #F5F5F5; }
+.form-label { font-size: 26rpx; color: #666; display: block; margin-bottom: 12rpx; }
+.form-input { font-size: 28rpx; color: #333; padding: 8rpx 0; }
+.coord-row { display: flex; gap: 20rpx; }
+.coord-row .form-input { flex: 1; background: #FAFBFC; padding: 12rpx 16rpx; border-radius: 8rpx; }
+.btn-primary { margin-top: 30rpx; width: 100% !important; }

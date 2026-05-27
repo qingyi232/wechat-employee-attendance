@@ -1,0 +1,84 @@
+<view class="container">
+  <view class="tabs card">
+    <view class="tab {{activeTab === 'leave' ? 'active' : ''}}" bindtap="switchTab" data-tab="leave">
+      请假审批
+      <view class="tab-badge" wx:if="{{leaveList.length}}">{{leaveList.length}}</view>
+    </view>
+    <view class="tab {{activeTab === 'supplement' ? 'active' : ''}}" bindtap="switchTab" data-tab="supplement">
+      补卡审批
+      <view class="tab-badge" wx:if="{{suppList.length}}">{{suppList.length}}</view>
+    </view>
+  </view>
+
+  <!-- 请假审批 -->
+  <block wx:if="{{activeTab === 'leave'}}">
+    <view class="review-card card" wx:for="{{leaveList}}" wx:key="id">
+      <view class="applicant-row">
+        <image class="app-avatar" src="{{item.applicant.avatar || 'https://img.icons8.com/fluency/96/user-male-circle.png'}}" mode="aspectFill"></image>
+        <view class="app-info">
+          <text class="app-name">{{item.applicant.name}}</text>
+          <text class="app-dept">{{item.applicant.department}} · {{item.applicant.employeeNo}}</text>
+        </view>
+        <view class="tag tag-pending">待审批</view>
+      </view>
+      <view class="review-detail">
+        <text class="detail-line">类型: {{item.typeName}}</text>
+        <text class="detail-line">时间: {{item.startTime}} 至 {{item.endTime}}</text>
+        <text class="detail-line">天数: {{item.duration}} 天</text>
+        <text class="detail-line">原因: {{item.reason}}</text>
+      </view>
+      <view class="review-actions">
+        <button class="reject-btn" bindtap="openReview" data-type="leave" data-id="{{item.id}}" data-status="rejected">驳回</button>
+        <button class="approve-btn" bindtap="openReview" data-type="leave" data-id="{{item.id}}" data-status="approved">通过</button>
+      </view>
+    </view>
+    <view class="empty-state" wx:if="{{leaveList.length === 0}}">
+      <image src="https://img.icons8.com/fluency/96/checkmark.png" mode="aspectFit"></image>
+      <text>暂无待审请假</text>
+    </view>
+  </block>
+
+  <!-- 补卡审批 -->
+  <block wx:if="{{activeTab === 'supplement'}}">
+    <view class="review-card card" wx:for="{{suppList}}" wx:key="id">
+      <view class="applicant-row">
+        <image class="app-avatar" src="{{item.applicant.avatar || 'https://img.icons8.com/fluency/96/user-male-circle.png'}}" mode="aspectFill"></image>
+        <view class="app-info">
+          <text class="app-name">{{item.applicant.name}}</text>
+          <text class="app-dept">{{item.applicant.department}} · {{item.applicant.employeeNo}}</text>
+        </view>
+        <view class="tag tag-pending">待审批</view>
+      </view>
+      <view class="review-detail">
+        <text class="detail-line">类型: {{item.typeName}}</text>
+        <text class="detail-line">补卡日期: {{item.targetDate}}</text>
+        <text class="detail-line">补卡时间: {{item.targetTime}}</text>
+        <text class="detail-line">原因: {{item.reason}}</text>
+      </view>
+      <view class="review-actions">
+        <button class="reject-btn" bindtap="openReview" data-type="supplement" data-id="{{item.id}}" data-status="rejected">驳回</button>
+        <button class="approve-btn" bindtap="openReview" data-type="supplement" data-id="{{item.id}}" data-status="approved">通过</button>
+      </view>
+    </view>
+    <view class="empty-state" wx:if="{{suppList.length === 0}}">
+      <image src="https://img.icons8.com/fluency/96/checkmark.png" mode="aspectFit"></image>
+      <text>暂无待审补卡</text>
+    </view>
+  </block>
+
+  <!-- 审批备注弹窗 -->
+  <view class="modal-mask" wx:if="{{showCommentModal}}" bindtap="closeCommentModal"></view>
+  <view class="modal-body" wx:if="{{showCommentModal}}">
+    <view class="modal-title">{{reviewTarget.status === 'approved' ? '批准' : '驳回'}}确认</view>
+    <view class="comment-area">
+      <text class="comment-label">审批备注（可选）</text>
+      <textarea class="comment-input" placeholder="请输入审批意见" value="{{reviewComment}}" bindinput="onCommentInput" maxlength="300" />
+    </view>
+    <view class="modal-actions">
+      <button class="modal-cancel" bindtap="closeCommentModal">取消</button>
+      <button class="modal-confirm {{reviewTarget.status === 'rejected' ? 'reject-confirm' : ''}}" bindtap="confirmReview">
+        确认{{reviewTarget.status === 'approved' ? '通过' : '驳回'}}
+      </button>
+    </view>
+  </view>
+</view>

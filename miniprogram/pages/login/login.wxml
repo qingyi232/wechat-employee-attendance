@@ -1,0 +1,47 @@
+<view class="login-page">
+  <view class="login-bg">
+    <view class="circle c1"></view>
+    <view class="circle c2"></view>
+    <view class="circle c3"></view>
+  </view>
+
+  <view class="login-content">
+    <view class="logo-area">
+      <image class="logo" src="https://img.icons8.com/fluency/96/clock--v1.png" mode="aspectFit"></image>
+      <text class="app-name">智慧考勤</text>
+      <text class="app-desc">高效便捷的员工考勤管理平台</text>
+    </view>
+
+    <view class="login-card">
+      <view class="dev-login" wx:if="{{showDevLogin}}">
+        <text class="dev-title">开发模式 · 快速登录</text>
+        <view class="user-list">
+          <view class="user-item {{selectedUser === item.id ? 'active' : ''}}"
+                wx:for="{{devUsers}}" wx:key="id"
+                bindtap="selectUser" data-id="{{item.id}}">
+            <image class="user-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+            <view class="user-info">
+              <text class="user-name">{{item.name}}</text>
+              <text class="user-role">{{item.role === 'admin' ? '管理员' : '员工'}} · {{item.dept}}</text>
+            </view>
+            <view class="check-icon" wx:if="{{selectedUser === item.id}}">✓</view>
+          </view>
+        </view>
+        <button class="btn-primary login-btn" bindtap="devLogin" disabled="{{!selectedUser}}">
+          立即登录
+        </button>
+      </view>
+
+      <view class="wx-login" wx:else>
+        <button class="btn-primary login-btn" open-type="getUserInfo" bindtap="wxLogin">
+          <image class="wx-icon" src="https://img.icons8.com/color/48/weixing.png" mode="aspectFit"></image>
+          微信一键登录
+        </button>
+      </view>
+
+      <view class="switch-login" bindtap="toggleDevLogin">
+        <text>{{showDevLogin ? '使用微信登录' : '开发模式登录'}}</text>
+      </view>
+    </view>
+  </view>
+</view>

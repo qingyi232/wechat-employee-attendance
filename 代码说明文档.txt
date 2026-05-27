@@ -1,0 +1,213 @@
+======================================================================
+      基于微信小程序的员工考勤管理系统 — 代码说明文档
+======================================================================
+
+一、系统概述
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+本系统是一个企业级员工考勤管理平台，包含三个端：
+  1) 微信小程序端 — 员工日常打卡、请假、补卡
+  2) Web管理后台 — 管理员查看考勤、审批、导出报表
+  3) Node.js后端 — 提供RESTful API服务
+
+技术栈：
+  后端：Node.js + Express + Sequelize ORM + MySQL + Redis
+  小程序：微信原生开发（WXML/WXSS/JS）
+  Web后台：纯HTML + CSS + JavaScript（无框架依赖）
+  认证：JWT（JSON Web Token）
+
+二、项目目录结构
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+项目根目录/
+├── miniprogram/                 微信小程序前端
+│   ├── app.js                   小程序入口
+│   ├── app.json                 小程序配置（页面路由、tabBar）
+│   ├── app.wxss                 全局样式
+│   ├── images/                  tabBar图标（Feather Icons风格PNG）
+│   ├── components/              自定义组件
+│   ├── utils/                   工具函数
+│   │   ├── request.js           网络请求封装（统一错误处理）
+│   │   ├── auth.js              登录认证工具
+│   │   └── date.js              日期格式化工具
+│   └── pages/                   页面目录
+│       ├── index/               首页（打卡）— GPS定位+打卡
+│       ├── records/             打卡记录列表
+│       ├── calendar/            考勤日历视图
+│       ├── ranking/             考勤排行榜
+│       ├── mine/                个人中心
+│       ├── leave/               请假申请
+│       ├── supplement/          补卡申请
+│       ├── login/               登录页
+│       ├── admin/               管理员首页
+│       ├── admin-employees/     员工管理
+│       ├── admin-points/        考勤点配置
+│       ├── admin-review/        审核处理
+│       ├── admin-attendance/    考勤查看
+│       └── admin-report/        报表导出
+│
+├── server/                      Node.js后端
+│   ├── app.js                   服务入口（Express启动）
+│   ├── .env                     环境变量配置
+│   ├── package.json             依赖配置
+│   │
+│   ├── config/                  配置模块
+│   │   ├── database.js          Sequelize数据库连接配置
+│   │   └── redis.js             Redis连接配置
+│   │
+│   ├── middleware/              中间件
+│   │   └── auth.js              JWT认证+管理员权限中间件
+│   │
+│   ├── models/                  Sequelize数据模型
+│   │   ├── index.js             模型注册与关联
+│   │   ├── User.js              用户表模型
+│   │   ├── Department.js        部门表模型
+│   │   ├── AttendanceRecord.js  打卡记录模型
+│   │   ├── AttendancePoint.js   考勤点模型
+│   │   ├── AttendanceRule.js    考勤规则模型
+│   │   ├── LeaveApplication.js  请假申请模型
+│   │   ├── SupplementApplication.js  补卡申请模型
+│   │   └── Holiday.js           节假日模型
+│   │
+│   ├── controllers/             控制器（业务逻辑）
+│   │   ├── authController.js    登录、用户信息
+│   │   ├── attendanceController.js  打卡、记录、排行
+│   │   ├── leaveController.js   请假申请与审批
+│   │   ├── supplementController.js  补卡申请与审批
+│   │   └── adminController.js   管理员功能（员工、考勤、报表）
+│   │
+│   ├── routes/                  路由定义
+│   │   └── index.js             所有API路由集中注册
+│   │
+│   ├── services/                服务层
+│   │   └── scheduler.js         定时任务（打卡提醒、超时处理）
+│   │
+│   ├── utils/                   工具函数
+│   │   └── response.js          统一响应格式（success/fail/paginate）
+│   │
+│   ├── database/                数据库脚本
+│   │   └── init.sql             建表+示例数据
+│   │
+│   └── public/admin/            Web管理后台前端
+│       ├── index.html           管理后台页面
+│       ├── style.css            管理后台样式
+│       └── app.js               管理后台逻辑
+│
+├── 测试账号密码.txt
+├── 部署启动教程.txt
+├── 代码说明文档.txt（本文件）
+└── 需求文档.txt
+
+三、数据库设计（7张表）
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1) users（用户表）
+   字段：id, openid, name, phone, avatar, gender, department_id, role, status, employee_no
+
+2) departments（部门表）
+   字段：id, name, description
+
+3) attendance_points（考勤点配置表）
+   字段：id, name, address, latitude, longitude, radius, status
+
+4) attendance_rules（考勤规则表）
+   字段：id, clock_in_time, clock_out_time, late_threshold, early_threshold
+
+5) attendance_records（打卡记录表）
+   字段：id, user_id, type(clock_in/clock_out), clock_time, latitude, longitude, address, status, date
+
+6) leave_applications（请假申请表）
+   字段：id, user_id, type, start_time, end_time, duration, reason, status, reviewer_id
+
+7) supplement_applications（补卡申请表）
+   字段：id, user_id, target_date, type, target_time, reason, status, reviewer_id
+
+8) holidays（节假日表）
+   字段：id, date, name, type(holiday/workday), year
+
+四、API接口清单
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+所有接口前缀：/api
+
+【认证相关】
+  POST  /auth/login         微信登录（code换openid）
+  POST  /auth/dev-login     开发登录（phone或userId）
+  GET   /auth/userinfo      获取当前用户信息
+  PUT   /auth/profile       更新个人资料
+
+【考勤打卡】
+  POST  /attendance/clock-in   上班打卡（需GPS坐标）
+  POST  /attendance/clock-out  下班打卡
+  GET   /attendance/today      获取今日打卡状态
+  GET   /attendance/records    获取打卡记录列表
+  GET   /attendance/calendar   获取月度考勤日历
+  GET   /attendance/ranking    获取考勤排行榜
+
+【请假】
+  POST  /leave/apply         提交请假申请
+  GET   /leave/my-list       查看我的请假列表
+  DELETE /leave/:id          取消请假申请
+
+【补卡】
+  POST  /supplement/apply    提交补卡申请
+  GET   /supplement/my-list  查看我的补卡列表
+
+【管理员 — 需要admin权限】
+  GET   /admin/stats              统计概览
+  GET   /admin/employees          员工列表（分页）
+  PUT   /admin/employees/:id      编辑员工信息
+  GET   /admin/departments        部门列表
+  POST  /admin/departments        创建部门
+  GET   /admin/attendance-points  考勤点列表
+  POST  /admin/attendance-points  添加/编辑考勤点
+  GET   /admin/attendance-rule    考勤规则
+  PUT   /admin/attendance-rule    更新考勤规则
+  GET   /admin/attendance-overview 考勤总览（按日期）
+  GET   /admin/export-report      导出月度考勤报表（Excel）
+  GET   /admin/holidays           节假日列表
+  POST  /admin/holidays           添加节假日
+  DELETE /admin/holidays/:id      删除节假日
+  GET   /admin/leave/pending      待审核请假列表
+  PUT   /admin/leave/:id/review   审批请假
+  GET   /admin/supplement/pending 待审核补卡列表
+  PUT   /admin/supplement/:id/review 审批补卡
+
+五、核心功能说明
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+【GPS定位打卡】
+  小程序通过 wx.getLocation 获取GPS坐标，提交到后端。
+  后端计算坐标与考勤点的距离，判断是否在有效范围内。
+  根据考勤规则判断迟到/早退/正常状态。
+
+【智能打卡提醒】
+  使用 node-schedule 定时任务，每日定时提醒打卡。
+
+【考勤排行榜】
+  按月统计每个员工的准时打卡率，生成排行。
+  使用Redis缓存排行结果，30分钟过期。
+
+【节假日自动识别】
+  holidays表存储法定节假日和补班日。
+  打卡时自动判断当天是否工作日。
+
+【报表导出】
+  使用 ExcelJS 库生成 .xlsx 文件。
+  包含员工姓名、部门、每日打卡时间、状态等信息。
+
+【JWT认证】
+  登录成功返回JWT Token，有效期7天。
+  每次API请求通过 Authorization: Bearer <token> 验证。
+  管理员接口额外验证 role === 'admin'。
+
+六、安全机制
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1) JWT Token 认证，7天有效期
+  2) 管理员权限中间件（adminMiddleware）
+  3) 密码不明文存储（通过微信openid认证，无传统密码）
+  4) 数据库参数化查询（Sequelize ORM防SQL注入）
+  5) CORS跨域配置
+
+======================================================================

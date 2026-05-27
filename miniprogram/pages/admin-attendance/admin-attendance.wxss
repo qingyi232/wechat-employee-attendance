@@ -1,0 +1,15 @@
+.picker-row { display: flex; align-items: center; }
+.picker-label { font-size: 28rpx; color: #666; margin-right: 20rpx; }
+.picker-val { flex: 1; font-size: 30rpx; font-weight: 600; color: #333; }
+.arrow { color: #CCC; font-size: 32rpx; }
+
+.att-item { padding: 24rpx 32rpx; }
+.att-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16rpx; }
+.att-name { font-size: 30rpx; font-weight: 600; color: #333; }
+.att-dept { font-size: 22rpx; color: #999; }
+
+.att-times { display: flex; background: #FAFBFC; border-radius: 12rpx; padding: 20rpx; }
+.time-col { flex: 1; text-align: center; }
+.time-label { font-size: 22rpx; color: #999; display: block; margin-bottom: 8rpx; }
+.time-val { font-size: 30rpx; font-weight: 600; color: #333; display: block; }
+.time-val.absent { color: #E53935; }

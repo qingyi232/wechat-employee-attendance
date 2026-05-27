@@ -1,0 +1,9 @@
+.report-desc { font-size: 26rpx; color: #888; display: block; margin-bottom: 24rpx; }
+.form-item { padding: 24rpx 0; border-bottom: 1rpx solid #F5F5F5; }
+.form-label { font-size: 26rpx; color: #666; display: block; margin-bottom: 12rpx; }
+.form-picker { display: flex; justify-content: space-between; align-items: center; font-size: 28rpx; color: #333; }
+.form-picker .arrow { color: #CCC; font-size: 32rpx; }
+.btn-primary { margin-top: 40rpx; width: 100% !important; }
+
+.tips { padding: 28rpx 32rpx; }
+.tip-item { font-size: 24rpx; color: #888; display: block; margin-bottom: 12rpx; line-height: 1.8; }

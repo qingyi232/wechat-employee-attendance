@@ -1,0 +1,71 @@
+<view class="supplement-page container">
+  <view class="tabs card">
+    <view class="tab {{activeTab === 'apply' ? 'active' : ''}}" bindtap="switchTab" data-tab="apply">提交申请</view>
+    <view class="tab {{activeTab === 'list' ? 'active' : ''}}" bindtap="switchTab" data-tab="list">我的记录</view>
+  </view>
+
+  <view class="form-area card" wx:if="{{activeTab === 'apply'}}">
+    <view class="form-item">
+      <text class="form-label">补卡日期</text>
+      <picker mode="date" bindchange="onDateChange" value="{{targetDate}}">
+        <view class="form-picker">
+          <text>{{targetDate || '请选择'}}</text>
+          <text class="arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">补卡类型</text>
+      <picker mode="selector" range="{{['上班打卡', '下班打卡']}}" bindchange="onTypeChange">
+        <view class="form-picker">
+          <text>{{typeText || '请选择'}}</text>
+          <text class="arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">补卡时间</text>
+      <picker mode="time" bindchange="onTimeChange" value="{{targetTime}}">
+        <view class="form-picker">
+          <text>{{targetTime || '请选择'}}</text>
+          <text class="arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">补卡原因</text>
+      <textarea class="form-textarea" placeholder="请说明补卡原因" value="{{reason}}" bindinput="onReasonInput" maxlength="500" />
+    </view>
+
+    <button class="btn-primary" bindtap="submitSupplement">提交申请</button>
+  </view>
+
+  <view wx:if="{{activeTab === 'list'}}">
+    <view class="record-card card" wx:for="{{suppList}}" wx:key="id">
+      <view class="record-header">
+        <text class="record-title">{{item.typeName}}</text>
+        <view class="tag tag-{{item.status}}">
+          {{item.status === 'pending' ? '待审批' : item.status === 'approved' ? '已通过' : '已驳回'}}
+        </view>
+      </view>
+      <view class="record-info">
+        <text>补卡日期: {{item.targetDate}}</text>
+        <text class="info-sub">时间: {{item.targetTime}}</text>
+      </view>
+      <view class="record-reason">{{item.reason}}</view>
+      <view class="review-info" wx:if="{{item.reviewer}}">
+        <text>审批人: {{item.reviewer.name}} · {{item.reviewTime}}</text>
+      </view>
+      <view class="record-footer">
+        <text class="record-time">提交于 {{item.createdAt}}</text>
+      </view>
+    </view>
+    <view class="empty-state" wx:if="{{suppList.length === 0}}">
+      <image src="https://img.icons8.com/fluency/96/empty-box.png" mode="aspectFit"></image>
+      <text>暂无补卡记录</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,151 @@
+page {
+  background-color: #F5F7FA;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  color: #333333;
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+.container {
+  padding: 30rpx;
+  box-sizing: border-box;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+  margin-bottom: 24rpx;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #07C160 0%, #10B981 100%);
+  color: #ffffff;
+  border-radius: 50rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  border: none;
+  padding: 0 60rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+}
+
+.btn-primary::after {
+  border: none;
+}
+
+.btn-outline {
+  background: transparent;
+  color: #07C160;
+  border: 2rpx solid #07C160;
+  border-radius: 50rpx;
+  font-size: 28rpx;
+  padding: 0 40rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  text-align: center;
+}
+
+.btn-outline::after {
+  border: none;
+}
+
+.tag {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+}
+
+.tag-normal {
+  background: #E8F8EE;
+  color: #07C160;
+}
+
+.tag-late {
+  background: #FFF3E0;
+  color: #F57C00;
+}
+
+.tag-early {
+  background: #FFF3E0;
+  color: #F57C00;
+}
+
+.tag-absent {
+  background: #FFEBEE;
+  color: #E53935;
+}
+
+.tag-pending {
+  background: #E3F2FD;
+  color: #1976D2;
+}
+
+.tag-approved {
+  background: #E8F8EE;
+  color: #07C160;
+}
+
+.tag-rejected {
+  background: #FFEBEE;
+  color: #E53935;
+}
+
+.tag-outside {
+  background: #F3E5F5;
+  color: #8E24AA;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 60rpx;
+}
+
+.empty-state image {
+  width: 240rpx;
+  height: 240rpx;
+  margin-bottom: 30rpx;
+  opacity: 0.6;
+}
+
+.empty-state text {
+  color: #999;
+  font-size: 28rpx;
+}
+
+.divider {
+  height: 1rpx;
+  background: #F0F0F0;
+  margin: 24rpx 0;
+}
+
+.flex-row {
+  display: flex;
+  align-items: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

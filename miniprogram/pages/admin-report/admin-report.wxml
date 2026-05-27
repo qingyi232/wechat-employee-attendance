@@ -1,0 +1,37 @@
+<view class="container">
+  <view class="report-card card">
+    <text class="section-title">考勤报表导出</text>
+    <text class="report-desc">选择月份后将生成当月所有员工的考勤汇总报表（Excel格式）</text>
+
+    <view class="form-item">
+      <text class="form-label">选择年份</text>
+      <picker mode="selector" range="{{years}}" bindchange="onYearChange">
+        <view class="form-picker">
+          <text>{{selectedYear}}年</text>
+          <text class="arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">选择月份</text>
+      <picker mode="selector" range="{{months}}" bindchange="onMonthChange">
+        <view class="form-picker">
+          <text>{{selectedMonth}}月</text>
+          <text class="arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <button class="btn-primary" bindtap="exportReport">
+      导出报表
+    </button>
+  </view>
+
+  <view class="tips card">
+    <text class="section-title">说明</text>
+    <text class="tip-item">· 报表包含：工号、姓名、部门、正常/迟到/早退天数、准时率</text>
+    <text class="tip-item">· 导出格式为 Excel (.xlsx)</text>
+    <text class="tip-item">· 节假日和周末不计入考勤统计</text>
+  </view>
+</view>

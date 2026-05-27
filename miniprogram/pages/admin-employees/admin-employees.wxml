@@ -1,0 +1,67 @@
+<view class="container">
+  <view class="search-bar card">
+    <input class="search-input" placeholder="搜索姓名/手机/工号" value="{{keyword}}" bindinput="onSearch" />
+  </view>
+
+  <view class="emp-list">
+    <view class="emp-card card" wx:for="{{employees}}" wx:key="id">
+      <view class="emp-row">
+        <image class="emp-avatar" src="{{item.avatar || 'https://img.icons8.com/fluency/96/user-male-circle.png'}}" mode="aspectFill"></image>
+        <view class="emp-info">
+          <view class="emp-name-row">
+            <text class="emp-name">{{item.name}}</text>
+            <view class="tag {{item.role === 'admin' ? 'tag-approved' : 'tag-pending'}}">{{item.role === 'admin' ? '管理员' : '员工'}}</view>
+            <view class="tag tag-rejected" wx:if="{{!item.status}}" style="margin-left:8rpx;">已禁用</view>
+          </view>
+          <text class="emp-sub">{{item.department ? item.department.name : '未分配'}} · {{item.employeeNo || '无工号'}} · {{item.phone || '无手机'}}</text>
+        </view>
+      </view>
+      <view class="emp-actions">
+        <view class="action-btn" bindtap="editEmployee" data-item="{{item}}">编辑</view>
+        <view class="action-btn {{item.status ? 'danger' : 'green'}}" bindtap="toggleStatus" data-id="{{item.id}}" data-status="{{item.status}}">
+          {{item.status ? '禁用' : '启用'}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{employees.length === 0}}">
+    <text>暂无员工数据</text>
+  </view>
+
+  <!-- 编辑弹窗 -->
+  <view class="modal-mask" wx:if="{{showEditModal}}" bindtap="closeEditModal"></view>
+  <view class="modal-body" wx:if="{{showEditModal}}">
+    <view class="modal-title">编辑员工信息</view>
+    <view class="modal-form">
+      <view class="m-form-item">
+        <text class="m-label">姓名</text>
+        <input class="m-input" value="{{editForm.name}}" bindinput="onEditInput" data-field="name" />
+      </view>
+      <view class="m-form-item">
+        <text class="m-label">手机号</text>
+        <input class="m-input" value="{{editForm.phone}}" bindinput="onEditInput" data-field="phone" type="number" />
+      </view>
+      <view class="m-form-item">
+        <text class="m-label">工号</text>
+        <input class="m-input" value="{{editForm.employeeNo}}" bindinput="onEditInput" data-field="employeeNo" />
+      </view>
+      <view class="m-form-item">
+        <text class="m-label">角色</text>
+        <picker mode="selector" range="{{roleOptions}}" bindchange="onRoleChange">
+          <view class="m-picker">{{editForm.role === 'admin' ? '管理员' : '员工'}} ›</view>
+        </picker>
+      </view>
+      <view class="m-form-item">
+        <text class="m-label">部门</text>
+        <picker mode="selector" range="{{departments}}" range-key="name" bindchange="onDeptChange">
+          <view class="m-picker">{{editForm.departmentId ? '已选择' : '请选择'}} ›</view>
+        </picker>
+      </view>
+    </view>
+    <view class="modal-actions">
+      <button class="modal-cancel" bindtap="closeEditModal">取消</button>
+      <button class="modal-confirm" bindtap="saveEdit">保存</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,212 @@
+======================================================================
+    基于微信小程序的员工考勤管理系统 — 详细部署启动教程
+======================================================================
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+第一步：安装必备软件
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+【1.1 安装 Node.js（后端运行环境）】
+
+  下载地址：https://nodejs.org/zh-cn
+  推荐版本：Node.js 18 LTS 或 20 LTS
+  安装步骤：
+    1) 打开上述网址，点击"长期维护版 LTS"下载
+    2) 双击下载的 .msi 安装包
+    3) 一路点"Next"，保持默认选项即可
+    4) 安装完成后验证：打开 CMD（按 Win+R，输入 cmd，回车），输入：
+       node -v
+       npm -v
+       如果显示版本号（如 v20.x.x）则安装成功
+
+【1.2 安装 MySQL 8.0（数据库）】
+
+  下载地址：https://dev.mysql.com/downloads/mysql/
+  推荐版本：MySQL 8.0 Community Server
+  安装步骤：
+    1) 打开上述网址，选择 Windows 系统
+    2) 下载 MySQL Installer (mysql-installer-community)
+    3) 双击安装包，选择 "Developer Default" 安装类型
+    4) 设置 root 密码为：root（与项目配置一致）
+    5) 端口保持默认 3306
+    6) 安装完成后验证：打开 CMD，输入：
+       mysql -uroot -proot -e "SELECT 1;"
+       显示结果表示安装成功
+
+【1.3 安装 Redis（缓存服务，可选）】
+
+  下载地址：https://github.com/tporadowski/redis/releases
+  推荐版本：Redis 5.x 或 7.x for Windows
+  安装步骤：
+    1) 下载 Redis-x64-xxx.msi
+    2) 双击安装，勾选"Add to PATH"
+    3) 安装后 Redis 会自动作为 Windows 服务启动
+    4) 验证：打开 CMD，输入：
+       redis-cli ping
+       显示 PONG 表示成功
+  注意：Redis 不安装也能运行项目，只是缓存功能不可用
+
+【1.4 安装微信开发者工具（小程序运行）】
+
+  下载地址：https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html
+  安装步骤：
+    1) 下载 Windows 64 位版本
+    2) 双击安装
+    3) 安装完成后打开，用微信扫码登录
+
+【1.5 安装 IntelliJ IDEA（开发工具，可选）】
+
+  下载地址：https://www.jetbrains.com/idea/download/
+  推荐版本：IntelliJ IDEA Community Edition（免费）
+  安装步骤：
+    1) 下载 Community Edition 安装包
+    2) 双击安装，勾选 "Add to PATH" 和 ".js" 文件关联
+    3) 首次打开选择 "Install Node.js Plugin"（如果提示）
+
+  替代方案：也可以使用 VS Code
+  下载地址：https://code.visualstudio.com/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+第二步：导入项目
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1) 解压项目源码到任意目录，例如：D:\projects\employee-attendance
+  2) 用 IDEA 打开项目：
+     - 打开 IDEA → File → Open → 选择项目根目录
+     - 等待 IDEA 索引完成
+  3) 项目结构说明：
+     ├── miniprogram/     ← 微信小程序前端
+     ├── server/          ← Node.js 后端
+     │   ├── app.js       ← 后端入口
+     │   ├── config/      ← 配置文件
+     │   ├── controllers/ ← 控制器
+     │   ├── models/      ← 数据模型
+     │   ├── routes/      ← 路由定义
+     │   ├── database/    ← 数据库脚本
+     │   ├── public/admin ← Web管理后台
+     │   ├── .env         ← 环境变量
+     │   └── package.json ← 依赖配置
+     └── 需求文档.txt
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+第三步：配置数据库
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1) 打开 CMD，创建数据库：
+     mysql -uroot -proot -e "CREATE DATABASE IF NOT EXISTS attendance_system DEFAULT CHARSET utf8mb4;"
+
+  2) 导入初始数据（方法一 — 使用 Node.js 脚本，推荐）：
+     cd 项目目录\server
+     node import-sql.js
+
+     如果看到"Imported! Sample data: 张伟 李娜 王强..."表示成功
+
+  3) 导入初始数据（方法二 — 使用 MySQL 命令行）：
+     使用 Navicat 或 MySQL Workbench 打开 server/database/init.sql
+     选择 attendance_system 数据库，执行 SQL
+
+  4) 验证数据：
+     mysql -uroot -proot attendance_system -e "SELECT id,name FROM users LIMIT 5;"
+     应显示：张伟、李娜、王强、赵敏、陈浩
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+第四步：配置后端
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1) 检查环境变量文件 server/.env：
+     确保数据库密码正确：DB_PASSWORD=root
+     确保端口号：PORT=3000
+
+  2) 安装后端依赖：
+     打开 CMD，进入 server 目录：
+     cd 项目目录\server
+     npm install
+     等待安装完成（首次可能需要2-5分钟）
+
+  3) 启动后端服务：
+     node app.js
+
+     看到以下输出表示启动成功：
+     [DB] 数据库连接成功
+     [DB] 模型同步完成
+     [Server] 考勤系统后端已启动: http://localhost:3000
+
+  4) 验证后端：
+     浏览器打开 http://localhost:3000/health
+     显示 {"status":"ok"} 表示正常
+
+  【IDEA 中启动后端】
+     - 打开 server/app.js
+     - 右键 → Run 'app.js'
+     - 或者在 IDEA 底部 Terminal 中输入：cd server && node app.js
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+第五步：启动 Web 管理后台
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  后端启动后，Web管理后台自动可用：
+  1) 浏览器打开：http://localhost:3000/admin
+  2) 输入管理员手机号：13800138001
+  3) 密码已预填（admin123），直接点"登录"
+  4) 登录后可使用：数据概览、员工管理、考勤查看、审核处理、考勤点配置、报表导出
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+第六步：启动微信小程序
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1) 打开"微信开发者工具"
+  2) 点击"导入项目"
+  3) 项目目录选择：项目根目录\miniprogram
+  4) AppID 选择"测试号"（如果没有真实 AppID）
+  5) 点击"导入"
+  6) 等待编译完成，即可在模拟器中看到小程序界面
+
+  【配置后端地址】
+  打开 miniprogram/utils/request.js 或 miniprogram/config.js
+  确保 BASE_URL 指向：http://localhost:3000/api
+  注意：在微信开发者工具中需要关闭"校验合法域名"：
+    设置（右上角） → 项目设置 → 取消勾选"不校验合法域名..."
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+第七步：测试功能
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  【小程序端测试】
+  1) 登录页面选择任意测试员工（如 李娜）
+  2) 进入首页，点击"上班打卡"测试打卡
+  3) 点击"记录"tab 查看打卡记录
+  4) 点击"排行"tab 查看考勤排行榜
+  5) 点击"我的"tab 查看个人信息
+  6) 在快捷功能中测试请假申请、补卡申请
+
+  【Web后台测试】
+  1) 数据概览：查看统计卡片和今日考勤表
+  2) 员工管理：查看员工列表，点击"禁用/启用"切换状态
+  3) 考勤查看：选择日期查看当天所有员工打卡记录
+  4) 审核处理：通过/驳回请假和补卡申请
+  5) 考勤点配置：查看已有考勤点，添加新考勤点
+  6) 报表导出：选择月份，点击"导出Excel"下载报表
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+常见问题
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Q: npm install 报错？
+  A: 检查 Node.js 是否安装成功（node -v），如果网络慢可以设置淘宝镜像：
+     npm config set registry https://registry.npmmirror.com
+
+  Q: 数据库连接失败？
+  A: 检查 MySQL 服务是否启动（Windows 服务中查看 MySQL80），
+     检查 server/.env 中的密码是否与 MySQL root 密码一致
+
+  Q: 小程序提示"网络请求失败"？
+  A: 确保后端服务已启动（http://localhost:3000/health 能访问），
+     确保微信开发者工具中关闭了"校验合法域名"
+
+  Q: 3000端口被占用？
+  A: 修改 server/.env 中 PORT=3001，然后同步修改小程序的 BASE_URL
+
+  Q: 中文显示问号？
+  A: 使用 node import-sql.js 重新导入数据库数据
+
+======================================================================

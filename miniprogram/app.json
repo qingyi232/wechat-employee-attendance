@@ -1,0 +1,65 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/records/records",
+    "pages/calendar/calendar",
+    "pages/ranking/ranking",
+    "pages/mine/mine",
+    "pages/leave/leave",
+    "pages/supplement/supplement",
+    "pages/login/login",
+    "pages/admin/admin",
+    "pages/admin-employees/admin-employees",
+    "pages/admin-points/admin-points",
+    "pages/admin-review/admin-review",
+    "pages/admin-attendance/admin-attendance",
+    "pages/admin-report/admin-report"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "智慧考勤",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F5F7FA"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#07C160",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "打卡",
+        "iconPath": "images/tab-clock.png",
+        "selectedIconPath": "images/tab-clock-active.png"
+      },
+      {
+        "pagePath": "pages/records/records",
+        "text": "记录",
+        "iconPath": "images/tab-list.png",
+        "selectedIconPath": "images/tab-list-active.png"
+      },
+      {
+        "pagePath": "pages/ranking/ranking",
+        "text": "排行",
+        "iconPath": "images/tab-rank.png",
+        "selectedIconPath": "images/tab-rank-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/tab-user.png",
+        "selectedIconPath": "images/tab-user-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "permission": {
+    "scope.userLocation": {
+      "desc": "你的位置信息将用于考勤打卡定位"
+    }
+  },
+  "requiredPrivateInfos": ["getLocation"]
+}

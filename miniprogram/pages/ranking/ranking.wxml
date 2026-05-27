@@ -1,0 +1,50 @@
+<view class="ranking-page container">
+  <view class="month-picker card">
+    <view class="picker-btn" bindtap="prevMonth">◀</view>
+    <text class="picker-text">{{year}}年{{month}}月</text>
+    <view class="picker-btn" bindtap="nextMonth">▶</view>
+  </view>
+
+  <!-- 前三名 -->
+  <view class="top3-area" wx:if="{{ranking.length >= 3}}">
+    <view class="top3-item second">
+      <image class="top3-avatar" src="{{ranking[1].avatar || 'https://img.icons8.com/fluency/96/user-male-circle.png'}}" mode="aspectFill"></image>
+      <view class="top3-medal">2</view>
+      <text class="top3-name">{{ranking[1].name}}</text>
+      <text class="top3-rate">{{ranking[1].punctualRate}}%</text>
+    </view>
+    <view class="top3-item first">
+      <view class="crown">👑</view>
+      <image class="top3-avatar" src="{{ranking[0].avatar || 'https://img.icons8.com/fluency/96/user-male-circle.png'}}" mode="aspectFill"></image>
+      <view class="top3-medal gold">1</view>
+      <text class="top3-name">{{ranking[0].name}}</text>
+      <text class="top3-rate">{{ranking[0].punctualRate}}%</text>
+    </view>
+    <view class="top3-item third">
+      <image class="top3-avatar" src="{{ranking[2].avatar || 'https://img.icons8.com/fluency/96/user-male-circle.png'}}" mode="aspectFill"></image>
+      <view class="top3-medal">3</view>
+      <text class="top3-name">{{ranking[2].name}}</text>
+      <text class="top3-rate">{{ranking[2].punctualRate}}%</text>
+    </view>
+  </view>
+
+  <!-- 完整排名 -->
+  <view class="rank-list card">
+    <text class="section-title">完整排名</text>
+    <view class="rank-item" wx:for="{{ranking}}" wx:key="userId" wx:if="{{index >= 3}}">
+      <text class="rank-no">{{item.rank}}</text>
+      <image class="rank-avatar" src="{{item.avatar || 'https://img.icons8.com/fluency/96/user-male-circle.png'}}" mode="aspectFill"></image>
+      <view class="rank-info">
+        <text class="rank-name">{{item.name}}</text>
+        <text class="rank-sub">准时 {{item.normalCount}}/{{item.totalWorkdays}} 天</text>
+      </view>
+      <view class="rank-rate">
+        <text class="rate-num">{{item.punctualRate}}</text>
+        <text class="rate-unit">%</text>
+      </view>
+    </view>
+    <view class="empty-state" wx:if="{{ranking.length === 0}}">
+      <text>暂无排行数据</text>
+    </view>
+  </view>
+</view>

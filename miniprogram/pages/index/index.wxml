@@ -1,0 +1,89 @@
+<view class="index-page">
+  <!-- 顶部状态栏 -->
+  <view class="top-bar" style="padding-top: {{statusBarHeight}}px;">
+    <view class="top-inner">
+      <view class="greet">
+        <text class="greet-text">{{greeting}}，{{userInfo.name || '同事'}}</text>
+        <text class="date-text">{{currentDate}} {{weekDay}}</text>
+      </view>
+      <image class="avatar" src="{{userInfo.avatar || 'https://img.icons8.com/fluency/96/user-male-circle.png'}}" mode="aspectFill" bindtap="goMine"></image>
+    </view>
+  </view>
+
+  <view class="content" style="padding-top: {{statusBarHeight + 100}}px;">
+    <!-- 今日考勤状态卡片 -->
+    <view class="status-card">
+      <view class="status-header">
+        <text class="status-title">今日考勤</text>
+        <view class="day-type-tag {{dayType === 'holiday' ? 'rest-tag' : 'work-tag'}}">
+          {{dayType === 'holiday' ? (holidayName || '休息日') : '工作日'}}
+        </view>
+      </view>
+
+      <view class="time-display">
+        <text class="current-time">{{currentTime}}</text>
+      </view>
+
+      <view class="clock-row">
+        <view class="clock-item">
+          <view class="clock-label">上班打卡</view>
+          <view class="clock-time {{todayStatus.clockIn ? '' : 'not-clocked'}}">
+            {{todayStatus.clockIn ? todayStatus.clockIn.time : '--:--'}}
+          </view>
+          <view class="tag tag-{{todayStatus.clockIn.status}}" wx:if="{{todayStatus.clockIn}}">
+            {{todayStatus.clockIn.status === 'normal' ? '正常' : todayStatus.clockIn.status === 'late' ? '迟到' : '范围外'}}
+          </view>
+        </view>
+        <view class="clock-divider"></view>
+        <view class="clock-item">
+          <view class="clock-label">下班打卡</view>
+          <view class="clock-time {{todayStatus.clockOut ? '' : 'not-clocked'}}">
+            {{todayStatus.clockOut ? todayStatus.clockOut.time : '--:--'}}
+          </view>
+          <view class="tag tag-{{todayStatus.clockOut.status}}" wx:if="{{todayStatus.clockOut}}">
+            {{todayStatus.clockOut.status === 'normal' ? '正常' : todayStatus.clockOut.status === 'early' ? '早退' : '范围外'}}
+          </view>
+        </view>
+      </view>
+
+      <view class="rule-info" wx:if="{{todayStatus.rule}}">
+        工作时间：{{todayStatus.rule.clockInTime}} - {{todayStatus.rule.clockOutTime}}
+      </view>
+    </view>
+
+    <!-- 打卡按钮 -->
+    <view class="clock-btn-area">
+      <view class="clock-btn {{isClocking ? 'clocking' : ''}}" bindtap="handleClock">
+        <view class="clock-btn-inner">
+          <image class="clock-icon" src="https://img.icons8.com/sf-regular-filled/48/ffffff/fingerprint.png" mode="aspectFit"></image>
+          <text class="clock-btn-text">{{clockBtnText}}</text>
+          <text class="clock-btn-sub">{{locationText}}</text>
+        </view>
+      </view>
+      <text class="location-hint" wx:if="{{!locationReady}}">正在获取定位...</text>
+    </view>
+
+    <!-- 快捷入口 -->
+    <view class="quick-entry card">
+      <text class="section-title">快捷功能</text>
+      <view class="entry-grid">
+        <view class="entry-item" bindtap="goPage" data-url="/pages/calendar/calendar">
+          <image src="https://img.icons8.com/fluency/48/calendar.png" mode="aspectFit"></image>
+          <text>考勤日历</text>
+        </view>
+        <view class="entry-item" bindtap="goPage" data-url="/pages/leave/leave">
+          <image src="https://img.icons8.com/fluency/48/leave.png" mode="aspectFit"></image>
+          <text>请假申请</text>
+        </view>
+        <view class="entry-item" bindtap="goPage" data-url="/pages/supplement/supplement">
+          <image src="https://img.icons8.com/fluency/48/edit-file.png" mode="aspectFit"></image>
+          <text>补卡申请</text>
+        </view>
+        <view class="entry-item" bindtap="goPage" data-url="/pages/admin/admin" wx:if="{{userInfo.role === 'admin'}}">
+          <image src="https://img.icons8.com/fluency/48/settings.png" mode="aspectFit"></image>
+          <text>后台管理</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

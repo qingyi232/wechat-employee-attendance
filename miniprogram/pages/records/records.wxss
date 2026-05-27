@@ -1,0 +1,62 @@
+.month-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40rpx;
+}
+
+.picker-btn {
+  font-size: 28rpx;
+  color: #07C160;
+  padding: 16rpx 24rpx;
+}
+
+.picker-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.record-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28rpx 32rpx;
+}
+
+.record-date {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+  display: block;
+}
+
+.record-type {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 6rpx;
+  display: block;
+}
+
+.record-right {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.record-time {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  font-variant-numeric: tabular-nums;
+}
+
+.load-more {
+  text-align: center;
+  padding: 30rpx;
+}
+
+.load-more text {
+  color: #07C160;
+  font-size: 26rpx;
+}

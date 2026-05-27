@@ -1,0 +1,137 @@
+.month-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40rpx;
+}
+
+.picker-btn { font-size: 28rpx; color: #07C160; padding: 16rpx 24rpx; }
+.picker-text { font-size: 32rpx; font-weight: 600; color: #333; }
+
+.summary-card {
+  display: flex;
+  padding: 28rpx 0;
+}
+
+.summary-item {
+  flex: 1;
+  text-align: center;
+}
+
+.summary-num {
+  font-size: 40rpx;
+  font-weight: 700;
+  display: block;
+}
+
+.summary-num.green { color: #07C160; }
+.summary-num.orange { color: #F57C00; }
+.summary-num.red { color: #E53935; }
+
+.summary-label {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 6rpx;
+  display: block;
+}
+
+.cal-card { padding: 24rpx; }
+
+.cal-header {
+  display: flex;
+  margin-bottom: 16rpx;
+}
+
+.cal-week {
+  flex: 1;
+  text-align: center;
+  font-size: 24rpx;
+  color: #999;
+  font-weight: 500;
+}
+
+.cal-body {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.cal-placeholder {
+  width: 14.285%;
+  height: 100rpx;
+}
+
+.cal-day {
+  width: 14.285%;
+  height: 100rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border-radius: 12rpx;
+}
+
+.cal-day.rest .day-num { color: #BBB; }
+.cal-day.selected { background: #E8F5E9; }
+
+.day-num {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.day-dots {
+  display: flex;
+  gap: 4rpx;
+  margin-top: 4rpx;
+}
+
+.dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+}
+
+.dot-green { background: #07C160; }
+.dot-orange { background: #F57C00; }
+.dot-red { background: #E53935; }
+
+.holiday-label {
+  position: absolute;
+  bottom: 2rpx;
+  font-size: 16rpx;
+  color: #F57C00;
+  white-space: nowrap;
+}
+
+.day-detail { margin-top: 10rpx; }
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.detail-date { font-size: 30rpx; font-weight: 600; color: #333; }
+.detail-type { font-size: 24rpx; color: #999; }
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-top: 1rpx solid #F5F5F5;
+}
+
+.detail-label {
+  font-size: 26rpx;
+  color: #666;
+  width: 160rpx;
+}
+
+.detail-val {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}

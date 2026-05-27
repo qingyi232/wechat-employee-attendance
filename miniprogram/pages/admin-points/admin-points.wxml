@@ -1,0 +1,38 @@
+<view class="container">
+  <view class="card" wx:for="{{points}}" wx:key="id">
+    <view class="point-header">
+      <text class="point-name">{{item.name}}</text>
+      <view class="tag {{item.status ? 'tag-approved' : 'tag-rejected'}}">{{item.status ? '启用' : '禁用'}}</view>
+    </view>
+    <text class="point-addr">{{item.address}}</text>
+    <view class="point-info">
+      <text>经度: {{item.longitude}} · 纬度: {{item.latitude}}</text>
+      <text>范围: {{item.radius}}米</text>
+    </view>
+  </view>
+
+  <view class="add-area card">
+    <text class="section-title">添加/修改考勤点</text>
+    <view class="form-item">
+      <text class="form-label">名称</text>
+      <input class="form-input" placeholder="考勤点名称" value="{{form.name}}" bindinput="setField" data-field="name" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">地址</text>
+      <input class="form-input" placeholder="详细地址" value="{{form.address}}" bindinput="setField" data-field="address" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">经纬度</text>
+      <view class="coord-row">
+        <input class="form-input" placeholder="经度" value="{{form.longitude}}" bindinput="setField" data-field="longitude" type="digit" />
+        <input class="form-input" placeholder="纬度" value="{{form.latitude}}" bindinput="setField" data-field="latitude" type="digit" />
+      </view>
+      <button class="btn-outline" style="margin-top:16rpx;" bindtap="chooseLocation">选择位置</button>
+    </view>
+    <view class="form-item">
+      <text class="form-label">有效范围(米)</text>
+      <input class="form-input" placeholder="默认200" value="{{form.radius}}" bindinput="setField" data-field="radius" type="number" />
+    </view>
+    <button class="btn-primary" bindtap="savePoint">保存考勤点</button>
+  </view>
+</view>
